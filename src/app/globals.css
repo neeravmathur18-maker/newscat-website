@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #d74c3b;
+  --brand-primary-dark: #b83a2b;
+  --brand-accent: #d24c37;
+  --brand-light: #fde8e5;
+
+  --surface-bg: #ffffff;
+  --surface-elevated: #f9fafb;
+  --surface-variant: #f3f4f6;
+  --border-color: #e5e7eb;
+
+  --ink-primary: #111827;
+  --ink-secondary: #4b5563;
+  --ink-muted: #6b7280;
+
+  --dark-bg: #080b10;
+  --dark-card: #141822;
+  --dark-border: #262b36;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--surface-bg);
+    color: var(--ink-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background-color: var(--brand-light);
+    color: var(--brand-primary-dark);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, Cambria, "Times New Roman", serif;
+}
+
+.font-hindi {
+  font-family: var(--font-hindi), var(--font-sans), system-ui, sans-serif;
+}
+
+.font-gujarati {
+  font-family: var(--font-gujarati), var(--font-sans), system-ui, sans-serif;
+}
+
+/* Subtle editorial motion */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUpIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUpIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2 {
+    animation: none;
+  }
+}
